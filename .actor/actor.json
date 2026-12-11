@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-product-monitor",
+  "title": "Shopify Store Product, Pricing & Stock Monitor",
+  "description": "Fast, lightweight Shopify scraper to extract products, variants, prices, discounts, SKUs, and live stock availability from any Shopify store or collection.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
