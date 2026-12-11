@@ -1,0 +1,77 @@
+{
+  "title": "Shopify Store Product, Pricing & Stock Monitor",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store or Collection URLs",
+      "type": "array",
+      "description": "List of Shopify store homepages (e.g. https://allbirds.com) or specific collection URLs (e.g. https://gymshark.com/collections/mens).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.allbirds.com"
+      ]
+    },
+    "outputMode": {
+      "title": "Output Granularity",
+      "type": "string",
+      "description": "Choose whether each dataset row represents one product (with nested variants) or one individual SKU/variant.",
+      "editor": "select",
+      "default": "products",
+      "enum": [
+        "products",
+        "variants"
+      ],
+      "enumTitles": [
+        "One row per Product (includes variants array)",
+        "One row per Variant / SKU (best for inventory spreadsheets)"
+      ]
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products per Store",
+      "type": "integer",
+      "description": "Maximum number of products to fetch per store URL. Set to 0 for unlimited.",
+      "default": 250,
+      "minimum": 0
+    },
+    "onlyInStock": {
+      "title": "Only In-Stock Items",
+      "type": "boolean",
+      "description": "If enabled, excludes products (or variants in variant mode) that are currently out of stock.",
+      "default": false
+    },
+    "searchKeywords": {
+      "title": "Filter by Keywords (Optional)",
+      "type": "array",
+      "description": "Only keep products whose title, vendor, product type, or tags match at least one keyword (case-insensitive). Leave empty to fetch all.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeDescription": {
+      "title": "Include Clean Product Description",
+      "type": "boolean",
+      "description": "Extract clean plain-text description from product HTML. Disable to keep dataset smaller.",
+      "default": true
+    },
+    "requestDelayMs": {
+      "title": "Delay Between Pages (ms)",
+      "type": "integer",
+      "description": "Polite delay in milliseconds between paginated requests to avoid rate limits.",
+      "default": 300,
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Apify Proxy settings. Recommended for large stores or high-frequency monitoring.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      }
+    }
+  },
+  "required": [
+    "storeUrls"
+  ]
+}
