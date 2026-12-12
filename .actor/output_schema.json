@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Monitor Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Scraped Products & Variants",
+      "description": "Dataset containing normalized Shopify products, prices, discounts, SKUs, and stock status.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
